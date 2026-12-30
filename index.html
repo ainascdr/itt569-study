@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITT569 test prep</title>
+<meta name="claude:search" content="A study site for the ITT569 Internet of Things final assessment. Read short notes for Chp6 to Chp11, hide key words to test yourself, play one-question-at-a-time quizzes, and sit seven 50-mark practice tests with answer schemes, or read every question and answer in one list. Teal Arduino look with a working traffic light circuit. Also known as revision notes, mock exam or quiz app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071b1d);--ink:light-dark(#0c2326,#e4f1f0);--mut:light-dark(#48605f,#9dbab8);--line:light-dark(#c9d8d6,#24484b);--teal:light-dark(#00757b,#4cc4c6);--deep:#00494e;--tint:light-dark(#e3f3f1,#0e2f32);--or:light-dark(#c2410c,#ff9a5c);--ok:light-dark(#0a6b3d,#6fdc9f);--bad:light-dark(#b3261e,#ff9d94);--btn:light-dark(#00676d,#4cc4c6);--btnk:light-dark(#fff,#04201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{scroll-padding-top:56px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px;margin:28px 0 8px}
+p{margin:10px 0;max-width:68ch}ul,ol{padding-left:22px;max-width:68ch}li{margin:5px 0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}[hidden]{display:none!important}
+pre,code,.mono{font-family:"Red Hat Mono",ui-monospace,monospace}pre{overflow-x:auto;margin:12px 0;padding:16px;background:var(--deep);color:#e9fbf9;font-size:14px;line-height:1.6;border-radius:8px}code{overflow-wrap:anywhere}
+button,textarea{font:inherit;color:inherit}button{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:600}button.go{background:var(--btn);border-color:var(--btn);color:var(--btnk)}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}th{color:var(--teal)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;gap:4px;padding:0 max(5vw,16px)}
+nav button{flex:0 1 auto;border:0;border-radius:0;background:none;color:#c3e6e4;min-height:52px;padding:0 16px;border-bottom:4px solid transparent}nav button[aria-current=page]{color:#fff;border-color:#ff8a45}
+</style>
+<nav aria-label="Main"><button data-v="notes" id="nv-notes">Notes</button><button data-v="quiz" id="nv-quiz">Quiz</button><button data-v="tests" id="nv-tests">Tests</button><button data-v="answers" id="nv-answers">Answers</button></nav>
+
+<main>
+<section id="v-notes">
+<style>
+#hero{background:#00757b;color:#fff}#hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}#hero p{font-size:17px}#hero svg{width:100%;height:auto;display:block}
+#hero pre{background:#00393d;margin:14px 0 10px;padding:10px 0;font-size:13.5px}#hero pre span{display:block;padding:1px 14px;white-space:pre}#hero pre .at{background:#ff8a45;color:#231003;font-weight:600}
+#hero button{background:#fff;color:#00494e;border-color:#fff}
+.led{opacity:.28}.led.on{opacity:1}.glow{opacity:0}.on .glow{opacity:.35}
+@media(max-width:760px){#hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="hero" class="band"><div class="in">
+<div><h1>ITT569 test prep</h1><p>Watch the 10-mark coding question run. The orange line is what the Arduino is doing now.</p>
+<pre id="code"><span>void loop() {</span><span>  digitalWrite(greenLED, HIGH);</span><span>  delay(5000);</span><span>  digitalWrite(greenLED, LOW);</span><span>  digitalWrite(yellowLED, HIGH);</span><span>  delay(2000);</span><span>  digitalWrite(yellowLED, LOW);</span><span>  digitalWrite(redLED, HIGH);</span><span>  delay(5000);</span><span>  digitalWrite(redLED, LOW);</span><span>}</span></pre>
+<button id="play">Pause</button> <button id="step">Next line</button></div>
+<svg viewBox="0 0 560 430" role="img" aria-label="Arduino board with pins 3, 4 and 5 wired to green, yellow and red LEDs">
+<rect x="12" y="232" width="536" height="190" rx="16" fill="#00393d"/><rect x="12" y="222" width="536" height="190" rx="16" fill="#00575c"/>
+<rect x="0" y="262" width="84" height="66" rx="4" fill="#c9d0d1"/><rect x="0" y="310" width="84" height="18" fill="#98a3a5"/><rect x="10" y="360" width="66" height="38" rx="4" fill="#10191a"/>
+<rect x="190" y="236" width="330" height="30" rx="3" fill="#10191a"/><g fill="#d9b25f"><rect x="222" y="244" width="14" height="14"/><rect x="262" y="244" width="14" height="14"/><rect x="302" y="244" width="14" height="14"/><rect x="342" y="244" width="14" height="14"/><rect x="382" y="244" width="14" height="14"/><rect x="422" y="244" width="14" height="14"/><rect x="462" y="244" width="14" height="14"/></g>
+<g fill="#fff" font-family="Red Hat Mono,monospace" font-size="19" text-anchor="middle"><text x="269" y="288">3</text><text x="349" y="288">4</text><text x="429" y="288">5</text></g>
+<rect x="250" y="330" width="230" height="50" rx="4" fill="#10191a"/><rect x="250" y="330" width="230" height="8" fill="#34494b"/><text x="365" y="363" fill="#a9c4c3" font-size="18" text-anchor="middle" font-family="Red Hat Mono,monospace">microcontroller</text>
+<text x="112" y="318" fill="#fff" font-size="24" font-weight="700" font-family="Red Hat Display,sans-serif">Arduino</text>
+<g fill="none" stroke-width="7" stroke-linecap="round"><path d="M269 250C269 200 130 230 130 160" stroke="#8be0a8"/><path d="M349 250C349 210 290 220 290 160" stroke="#ffd75e"/><path d="M429 250C429 210 450 220 450 160" stroke="#ff8b7d"/></g>
+<g id="l3" class="led"><circle class="glow" cx="130" cy="84" r="82" fill="#7dffa8"/><path d="M92 146V74a38 38 0 0 1 76 0v72z" fill="#22c55e"/><path d="M104 130V76a26 26 0 0 1 14-23" stroke="#d6ffe3" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="84" y="140" width="92" height="16" rx="4" fill="#15803d"/></g>
+<g id="l4" class="led"><circle class="glow" cx="290" cy="84" r="82" fill="#fff08a"/><path d="M252 146V74a38 38 0 0 1 76 0v72z" fill="#facc15"/><path d="M264 130V76a26 26 0 0 1 14-23" stroke="#fffbe0" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="244" y="140" width="92" height="16" rx="4" fill="#b98a05"/></g>
+<g id="l5" class="led"><circle class="glow" cx="450" cy="84" r="82" fill="#ff9d8f"/><path d="M412 146V74a38 38 0 0 1 76 0v72z" fill="#ef4444"/><path d="M424 130V76a26 26 0 0 1 14-23" stroke="#ffe1dd" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="404" y="140" width="92" height="16" rx="4" fill="#a11d1d"/></g>
+</svg></div></div>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.jump{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-top:14px}.jump button{flex:none}
+.ch{border-top:1px solid var(--line)}.ch:nth-of-type(even){background:var(--tint)}.ch .in>p:first-of-type{font-size:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 clamp(24px,4vw,56px)}
+#notes b{color:var(--teal)}#notes.cover b{background:var(--teal);color:transparent;border-radius:4px;cursor:pointer;user-select:none}#notes.cover b.show{background:none;color:var(--teal);user-select:auto}
+.tip{color:var(--or);font-weight:600}
+</style>
+<div id="notes">
+<div class="band" style="padding-bottom:20px"><div class="in"><h2>Notes</h2><p>In both Jan 2026 papers, Chp9 and Chp7 gave most of the marks. IBN gave 4 to 5 marks, so learn it too. Start with Chp6 for the basics, then go to Chp9.</p>
+<div class="tools"><button id="cover" class="go" aria-pressed="false">Hide key words</button><span>Then guess each one and tap to check.</span></div>
+<div class="jump" id="jump"></div></div></div>
+
+<article class="ch band" id="c6"><div class="in"><h2>Chp6: Things and Connections</h2><p>IoT means everyday objects that <b>sense</b>, <b>decide</b> and <b>act</b>, and share data over a network.</p>
+<div class="two"><div><h3>Three parts, like your body</h3><table><thead><tr><th>Part</th><th>Like</th><th>Job</th></tr></thead><tr><td><b>Sensor</b></td><td>Eyes</td><td>Measures something physical (input)</td></tr><tr><td><b>Controller</b></td><td>Brain</td><td>Collects data and decides</td></tr><tr><td><b>Actuator</b></td><td>Hands</td><td>Turns an electrical signal into physical action (output)</td></tr></table></div>
+<div><h3>Does it check its own result?</h3><ul><li><b>Open loop</b>: no feedback. A toaster runs 2 minutes even if the bread burns.</li><li><b>Closed loop</b>: uses feedback. An air conditioner measures the room and adjusts.</li><li>The thing being controlled is called the <b>plant</b>.</li><li><b>P</b> looks at the error now. <b>PI</b> adds how long it has been wrong. <b>PID</b> adds how fast it is changing.</li></ul></div>
+<div><h3>How things connect</h3><ul><li>Device to device</li><li>Device to cloud</li><li>Device to <b>gateway</b> to cloud</li><li>Device to gateway to cloud to <b>application</b></li></ul><p><b>MQTT</b> is a lightweight messaging protocol. <b>REST</b> lets programs talk over the web.</p></div>
+<div><h3>Privacy and security</h3><p><b>Metadata</b> is data about data, like the time and place saved with a photo.</p><p>IoT is hard to secure because there are more devices, in unusual places, and many cannot be <b>upgraded</b>.</p></div></div></div></article>
+
+<article class="ch band" id="c7"><div class="in"><h2>Chp7: Sensors, Actuators and Microcontrollers</h2><p>Electronics is about controlling <b>electricity</b> using circuits and components.</p>
+<div class="two"><div><h3>Think of water in a pipe</h3><table><thead><tr><th>Term</th><th>Picture</th><th>Unit</th></tr></thead><tr><td><b>Voltage</b> (V)</td><td>Water pressure</td><td>Volt</td></tr><tr><td><b>Current</b> (I)</td><td>Water flowing</td><td>Ampere</td></tr><tr><td><b>Resistance</b> (R)</td><td>Narrow pipe</td><td>Ohm (Ω)</td></tr></table></div>
+<div><h3>Ohm's Law</h3><p style="font-size:26px;font-weight:700"><b>V = I × R</b></p><p>I = V / R, and R = V / I. Change kΩ to Ω first: 2.2 kΩ = 2200 Ω.</p><p>Example: 6 V and 2200 Ω. I = 6 / 2200 = 0.0027 A, about 2.7 mA.</p></div>
+<div><h3>Pairs to compare</h3><ul><li><b>Analog</b> varies continuously. <b>Digital</b> has discrete values, 0 or 1.</li><li><b>DC</b> flows one way (battery). <b>AC</b> reverses direction (hydroelectric plant).</li><li><b>Series</b> has one path. <b>Parallel</b> splits into branches.</li><li><b>Passive</b> parts cannot control current (resistor). <b>Active</b> parts can (transistor).</li><li><b>Breadboard</b> is for prototypes. <b>PCB</b> is permanent.</li></ul></div>
+<div><h3>Parts to know</h3><ul><li><b>LED</b>: gives light, current flows one way only.</li><li><b>Resistor</b>: protects the LED from too much current.</li><li><b>LDR</b>: resistance falls when light increases.</li><li><b>Relay</b>: a small signal switches a big current.</li><li><b>Solenoid</b>: moves latches and valves.</li></ul></div>
+<div><h3>Arduino in five commands</h3><p><b>setup()</b> runs once. <b>loop()</b> repeats forever. A program is a <b>sketch</b>, saved as .ino.</p><pre>int led = 13;             // name the pin
+pinMode(led, OUTPUT);     // pin sends power out
+digitalWrite(led, HIGH);  // ON
+digitalWrite(led, LOW);   // OFF
+delay(1000);              // wait 1 second</pre><p>Seconds × <b>1000</b> = delay value.</p></div>
+<div><h3>Reading a sensor</h3><pre>int light = analogRead(A0);  // 0 to 1023
+if (light &lt; 300) {           // dark?
+  digitalWrite(led, HIGH);
+} else {
+  digitalWrite(led, LOW);
+}</pre><p class="tip">Check your semicolons, capital letters and comments before you hand in.</p></div>
+<div><h3>Printing and fan speed (not in the slides)</h3><pre>Serial.begin(115200);       // start, in setup()
+Serial.println("Hot");      // print a message
+analogWrite(fan, 255);      // fan at full speed</pre><p><b>PWM</b> controls speed or brightness from <b>0</b> (off) to <b>255</b> (full). 100 is slow.</p></div>
+<div><h3>Pin names</h3><p>D1, D3 and D5 are names on NodeMCU-type boards. An Arduino Uno uses plain numbers: 1, 3, 5. On the Uno, pin 1 is also used by Serial and has no PWM. Ask your lecturer which style to write.</p></div></div></div></article>
+
+<article class="ch band" id="c8"><div class="in"><h2>Chp8: Software is Everywhere</h2><p>A program is a set of <b>ordered instructions</b> that completes a task, like a recipe.</p>
+<div class="two"><div><h3>Program words</h3><ul><li><b>Compiled</b>: turned into binary first (C).</li><li><b>Interpreted</b>: another program reads and runs it (Python).</li><li>The Arduino IDE uses <b>C/C++</b>, a compiled language.</li><li><b>IF-THEN</b> decides. <b>FOR</b> repeats a set number of times. <b>WHILE</b> repeats while something is true.</li><li><b>API</b>: lets one application talk to another.</li><li><b>REST API</b>: uses HTTP and replies in XML or JSON.</li><li><b>Blockly</b>: code by joining blocks.</li></ul></div>
+<div><h3>Arduino or Raspberry Pi?</h3><table><thead><tr><th></th><th>Arduino</th><th>Raspberry Pi</th></tr></thead><tr><td>Type</td><td><b>Microcontroller</b></td><td><b>Single-board computer</b></td></tr><tr><td>Runs</td><td>One sketch</td><td>A full operating system</td></tr><tr><td>Analog pins</td><td><b>Yes</b></td><td><b>No</b></td></tr><tr><td>Best for</td><td>Sensors, motors</td><td>Networking, Python</td></tr></table></div>
+<div><h3>Linux</h3><ul><li><b>Kernel</b> is the core. <b>Shell</b> takes your typed commands.</li><li><b>Raspbian</b> is Linux made for Raspberry Pi.</li><li><b>pwd</b> shows the current folder. <b>ps</b> lists processes. <b>kill</b> stops one.</li><li>File permissions: read, write, execute.</li></ul></div>
+<div><h3>Tools</h3><p><b>Packet Tracer</b> is Cisco's simulator for building and testing IoT systems.</p><p>In Python, <b>indentation</b> matters, because it shows which lines belong together.</p></div></div></div></article>
+
+<article class="ch band" id="c9"><div class="in"><h2>Chp9: Networks, Fog and Cloud Computing</h2><p>Fog is <b>near and fast</b>. Cloud is <b>far and big</b>.</p>
+<div class="two"><div><h3>Fog or cloud?</h3><table><thead><tr><th></th><th>Fog</th><th>Cloud</th></tr></thead><tr><td>Where</td><td>Near devices, at the <b>edge</b></td><td>Remote <b>data centres</b></td></tr><tr><td>Delay</td><td><b>Low</b></td><td>Higher</td></tr><tr><td>Bandwidth</td><td><b>Saves it</b></td><td>Needs more</td></tr><tr><td>No Internet?</td><td><b>Can still work</b></td><td>Cannot be reached</td></tr><tr><td>Best for</td><td>Quick decisions</td><td>Storage, reports, big analysis</td></tr></table></div>
+<div><h3>Clue words in questions</h3><ul><li>"Real-time", "immediate", "unstable Internet": <b>fog</b></li><li>"Long-term", "monthly report", "large storage": <b>cloud</b></li><li>Both kinds of clue: use <b>both</b>, and explain each job</li></ul><h3>Network sizes</h3><ul><li><b>PAN</b>: a few metres (Bluetooth)</li><li><b>LAN</b>: a home, office or campus</li><li><b>WAN</b>: cities and countries</li></ul></div>
+<div><h3>Wireless</h3><table><thead><tr><th>Name</th><th>Range</th><th>Good for</th></tr></thead><tr><td><b>Bluetooth</b></td><td>Short</td><td>Wearables, beacons</td></tr><tr><td><b>ZigBee</b></td><td>Short to medium</td><td>Smart home sensors</td></tr><tr><td><b>Wi-Fi</b></td><td>Building</td><td>Cameras, laptops</td></tr><tr><td><b>LoRaWAN</b></td><td>Long</td><td>Low-power remote sensors</td></tr><tr><td><b>4G/5G</b></td><td>Wide</td><td>Vehicles, mobile devices</td></tr></table></div>
+<div><h3>Also learn</h3><ul><li><b>Bandwidth</b> is how much data can be sent per second. <b>Latency</b> is the delay.</li><li>Big data, 3 Vs: <b>volume</b>, <b>velocity</b>, <b>variety</b></li><li><b>IaaS</b>, <b>PaaS</b>, <b>SaaS</b>: rent infrastructure, a platform, or finished software</li><li><b>CoAP</b> and <b>MQTT</b>: protocols for low-power devices</li><li><b>Encrypt</b> data when stored and when sent</li></ul></div></div></div></article>
+
+<article class="ch band" id="c10"><div class="in"><h2>Chp10: IoT Applications in Business</h2><p>Learn the six pillars. The question gives a <b>problem</b>, and you pick the pillar that fixes it.</p>
+<table class="stack"><thead><tr><th>Pillar</th><th>Job</th><th>Clue</th></tr></thead><tr><td><b>Network Connectivity</b></td><td>Connects devices</td><td>Routers, switches</td></tr><tr><td><b>Fog Computing</b></td><td>Processes data near devices</td><td>Low delay, unstable Internet</td></tr><tr><td><b>Security</b></td><td>Protects devices and data</td><td>Attack, unauthorised</td></tr><tr><td><b>Data Analytics</b></td><td>Finds meaning in data</td><td>Trends, prediction</td></tr><tr><td><b>Management and Automation</b></td><td>Controls many devices</td><td>Monitor, configure, update</td></tr><tr><td><b>Application Enablement Platform</b></td><td>Lets apps and services work together</td><td>Integrate, one platform</td></tr></table>
+<div class="two"><div><h3>Three planes</h3><ul><li><b>Control</b>: the brain, decides where data goes</li><li><b>Data</b>: receives and forwards data</li><li><b>Management</b>: configure and update the device</li></ul><h3>Other terms</h3><ul><li><b>M2M</b>: machine talks to machine</li><li><b>Converged network</b>: many networks joined into one</li><li><b>Predictive maintenance</b>: fix it before it breaks</li><li><b>Vertical</b> market: one industry. <b>Horizontal</b>: many industries.</li></ul></div>
+<div><h3>Real systems</h3><ul><li><b>Connected healthcare</b>: remote care for patients</li><li><b>Smart city</b>: lighting, parking, traffic, Wi-Fi, safety</li><li><b>Smart grid</b>: homes can also give power back</li><li><b>Connected manufacturing</b>: sensors show what the factory is doing</li></ul><h3>IBN (in both papers, not in the slides)</h3><p>Intent-Based Networking: you say <b>what</b> you want, and the system works out <b>how</b>.</p><ol><li><b>Translation</b>: turns your goal into network policies.</li><li><b>Activation</b>: applies them to all devices automatically.</li><li><b>Assurance</b>: keeps checking that the goal is met.</li></ol><p><b>Digital transformation</b>: using digital technology to help business and industry innovate.</p></div></div></div></article>
+
+<article class="ch band" id="c11"><div class="in"><h2>Chp11: Create an IoT Solution</h2><p>Find a real problem, <b>prototype</b> an answer, test it, and improve it.</p>
+<div class="two"><div><h3>Engineering design process</h3><ol><li><b>Inspire</b> / empathise</li><li><b>Define</b> / ideate</li><li><b>Prototype</b></li><li><b>Test</b> / refine</li><li><b>Present</b> / communicate</li></ol><p>It is a <b>cycle</b>, so you can repeat the steps.</p></div>
+<div><h3>Three project drawings</h3><ul><li><b>Flowchart</b>: the steps of the process</li><li><b>Electronic schematic</b>: the circuit</li><li><b>Sequence diagram</b>: who talks to whom, over time</li></ul><h3>Global goals</h3><p>2000: 8 <b>MDGs</b>. 2015: 17 <b>SDGs</b>.</p></div>
+<div><h3>Business Model Canvas: nine blocks</h3><ul><li>Customer segments, <b>value proposition</b>, channels, customer relationships</li><li><b>Key resources</b>, key activities, key partnerships</li><li><b>Cost structure</b>, revenue streams</li></ul></div>
+<div><h3>Secure from the start</h3><ul><li>Change <b>default passwords</b></li><li>Turn off <b>UPnP</b> if possible</li><li>Install the latest <b>updates</b></li><li>Use <b>encryption</b> and certificates</li></ul></div></div></div></article>
+</div></section>
+
+<section id="v-quiz" hidden>
+<style>
+#picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:18px 0 28px}#picks button{text-align:left;padding:12px 16px;line-height:1.35}#picks button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}#picks small{display:block;font-size:14px;font-weight:400;opacity:.85}
+#qbox{background:var(--tint);padding:clamp(18px,3vw,36px);border-radius:12px;max-width:820px}#qbox h3{font-size:clamp(20px,3vw,26px);line-height:1.3;margin:12px 0 18px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.op{display:flex;gap:12px;width:100%;text-align:left;margin:8px 0;padding:12px 16px;font-weight:400;align-items:baseline}.op strong{flex:none}.op[aria-pressed=true]{border-color:var(--teal);background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--teal)}.op.r{border-color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok);color:var(--ok);font-weight:600}.op.w{border-color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad);color:var(--bad);font-weight:600}
+.fb{margin:14px 0;font-size:17px}.fb strong{display:block}.good strong{color:var(--ok)}.no strong{color:var(--bad)}
+</style>
+<div class="band"><div class="in"><h2>Quiz</h2><p>Guess even if you have not studied. Questions you miss come back at the end.</p><div id="picks"></div><div id="qbox" aria-live="polite"></div></div></div>
+</section>
+
+<section id="v-tests" hidden>
+<style>
+#sets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}#sets button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+#score{position:sticky;top:52px;z-index:4;background:var(--tint);border-block:1px solid var(--line);padding:10px max(5vw,16px)}#score .in{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}#score strong{font-size:20px}
+.q{padding:22px 0;border-bottom:1px solid var(--line);max-width:860px}.q>p{font-weight:600;font-size:17px}
+textarea{display:block;width:100%;min-height:110px;padding:12px;margin:10px 0;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;line-height:1.5;resize:vertical}textarea.mono{min-height:180px}
+.sch{background:var(--tint);padding:14px 18px;border-radius:8px;margin-top:10px}.sch label{display:flex;gap:12px;padding:8px 0;cursor:pointer;min-height:44px}.sch input{flex:none;width:22px;height:22px;accent-color:var(--teal);margin-top:2px}
+.part{margin-top:44px;color:var(--teal)}
+</style>
+<div class="band" style="padding-bottom:16px"><div class="in"><h2>Practice tests</h2><p>Each set is 50 marks: 12 multiple choice, 4 written questions and 1 coding question. Sets 1 and 7 follow the two Jan 2026 papers. Sets 2 to 6 are new questions in the same style, covering Chp6 to Chp10. They are practice, not predictions.</p><p>There is no official answer key. The schemes here are model answers based on your slides, so accept your own words if the idea is the same.</p><div id="sets"></div></div></div>
+<div id="score" aria-live="polite"></div>
+<div class="band" style="padding-top:10px"><div class="in" id="paper"></div></div>
+</section>
+
+<section id="v-answers" hidden>
+<style>
+#v-answers .tools{margin:16px 0}#v-answers .tools [aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+#all details{border-bottom:1px solid var(--line);max-width:900px}#all summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:17px;min-height:44px}
+#all .ans{padding:0 0 18px 18px}#all .ans>p{margin:4px 0}#all .key{color:var(--ok);font-weight:700}#all .sit{font-weight:400;margin:0 0 10px;max-width:68ch}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:20px;background:var(--tint);color:var(--teal);border:1px solid var(--line);margin-left:6px;white-space:nowrap}.tag.both{background:var(--or);border-color:var(--or);color:var(--bg)}
+@media(max-width:420px){nav{padding:0 8px}nav button{padding:0 12px}}
+</style>
+<div class="band"><div class="in"><h2>All questions and answers</h2><p>The two Jan 2026 papers, joined together. Questions marked "Both papers" appeared in both, so learn those first.</p><p>These are model answers based on your slides, not an official scheme.</p>
+<div class="tools"><button id="an-real" data-f="real">Jan 2026 papers</button><button id="an-all" data-f="all">Add practice sets 2 to 6</button><button id="an-hide" class="go">Hide all answers</button></div>
+<p>Tap a question to hide or show its answer.</p>
+<div id="all"></div></div></div>
+</section>
+</main>
+<script>
+// Each question: [question, [correct option FIRST, then three wrong ones], why]. The page shuffles the options.
+const QUIZ=[
+{n:6,t:'Things and Connections',q:[
+['A toilet tap turns on when your hand is under it. Which part notices your hand?',['Sensor','Actuator','Router','Cloud'],'A sensor detects something in the physical world, like your hand.'],
+['The same tap opens a valve to let water out. What is the valve?',['Actuator','Sensor','Gateway','Protocol'],'An actuator turns an electrical signal into physical action.'],
+['In a smart home, which part is like the brain?',['Controller','Sensor','Actuator','Cable'],'The controller collects sensor data and decides what to do.'],
+['A toaster runs for 2 minutes and never checks the bread. What system is this?',['Open loop','Closed loop','Feedback loop','PID loop'],'It has no feedback, so it is open loop.'],
+['An air conditioner keeps measuring the room and adjusting. What system is this?',['Closed loop','Open loop','One-way loop','Manual system'],'It uses feedback from its sensor, so it is closed loop.'],
+['What is feedback?',['The output of a process affects its input','A sensor stops sending any data','The user writes a review of a device','Data is stored forever in the cloud'],'The system uses its own result to adjust what it does next.'],
+['Which protocol is a lightweight messaging protocol made for IoT devices?',['MQTT','HDMI','USB','Blockly'],'MQTT has little overhead, so it suits small and remote devices.'],
+['A photo file also stores the date and location. What is this extra information called?',['Metadata','Firmware','Feedback','Bandwidth'],'Metadata is data about data.'],
+['Which controller uses the present error, past error and speed of change?',['PID','P','PI','Open loop'],'P is the present, I is the history, and D is how fast it is changing.'],
+['Why is securing IoT devices difficult?',['Many devices cannot be upgraded','They never connect to a network','They do not collect any data','They are always in locked rooms'],'Lack of upgradeability is one of the reasons given in the slides.']]},
+{n:7,t:'Sensors, Actuators and Microcontrollers',q:[
+['Voltage is like water pressure. What is current like?',['The water flowing','A narrow pipe','The water tank lid','An empty bucket'],'Current is the flow of electrons, like flowing water.'],
+['I = 0.5 A and R = 10 Ω. What is V?',['5 V','20 V','10.5 V','0.05 V'],'V = I × R = 0.5 × 10 = 5 V.'],
+['V = 12 V and R = 4 Ω. What is I?',['3 A','48 A','8 A','0.33 A'],'I = V / R = 12 / 4 = 3 A.'],
+['A light dimmer moves smoothly from dark to bright. What kind of signal is this?',['Analog','Digital','Binary','Discrete'],'Analog signals vary continuously.'],
+['Why do we put a resistor with an LED?',['To limit the current and protect it','To make the battery voltage higher','To store the program in memory','To connect the LED to the Internet'],'Too much current would destroy the LED.'],
+['Which board is used for prototypes without soldering?',['Breadboard','PCB','Motherboard','Dashboard'],'A solderless breadboard makes it easy to change the circuit.'],
+['Which Arduino function runs again and again?',['loop()','setup()','pinMode()','delay()'],'setup() runs once, then loop() repeats forever.'],
+['You want to wait 3 seconds. What do you write?',['delay(3000);','delay(3);','delay(300);','wait(3);'],'delay() uses milliseconds, so 3 × 1000 = 3000.'],
+['Which line turns an LED on?',['digitalWrite(led, HIGH);','digitalWrite(led, LOW);','pinMode(led, OUTPUT);','digitalRead(led);'],'HIGH sends power to the pin. pinMode only sets it as an output.'],
+['Which part lets a small signal switch a large current?',['Relay','LDR','Resistor','Jumper wire'],'A relay is an electrically controlled switch.'],
+['Which one gives direct current (DC)?',['A battery','A hydroelectric plant','A wall socket at home','A power grid line'],'In DC, electrons flow in one direction only, as in a battery.'],
+['What is an Arduino program called?',['A sketch','A canvas','A recipe','A module'],'Sketches are saved with the .ino extension.'],
+['Which line runs a fan at full speed using PWM?',['analogWrite(fan, 255);','analogWrite(fan, 0);','analogRead(fan);','pinMode(fan, INPUT);'],'PWM goes from 0 (off) to 255 (full).'],
+['Which line prints a message on the serial monitor?',['Serial.println("Hot");','Serial.begin(115200);','digitalWrite("Hot");','print.Serial("Hot");'],'Serial.begin() starts the connection. Serial.println() prints the message.']]},
+{n:8,t:'Software is Everywhere',q:[
+['What is a computer program?',['Ordered instructions that complete a task','A cable that joins two computers','A sensor that measures temperature','A box that protects the circuit'],'It works like a recipe: follow the steps in order.'],
+['"If it rains, close the window." Which logic structure is this?',['IF-THEN','FOR loop','WHILE loop','Variable'],'IF-THEN lets a program make a decision.'],
+['You want to blink an LED exactly 10 times. Which one fits best?',['FOR loop','IF-THEN','API','Import'],'A FOR loop repeats a set number of times.'],
+['Python code is read and run by another program. What kind of language is it?',['Interpreted','Compiled','Mechanical','Encrypted'],'An interpreter reads and executes the code.'],
+['What does an API do?',['Lets one application talk to another','Turns electricity into movement','Measures the light in a room','Stores power for the device'],'APIs let applications share data and request services.'],
+['Why connect an Arduino to a Raspberry Pi?',['The Pi has no analog input pins','The Pi cannot run any programs','The Arduino runs full Linux faster','The Arduino has a bigger screen'],'The Arduino reads analog sensors, and the Pi handles bigger processing.'],
+['What is Raspbian?',['A Linux system for Raspberry Pi','A sensor kit for Arduino boards','A wireless protocol for homes','A cloud service from Amazon'],'It is based on Debian and made for the Raspberry Pi.'],
+['Which part of Linux reads the commands you type?',['Shell','Kernel','Driver','Gateway'],'The shell is the command interpreter.'],
+['Which tool lets you code by joining coloured blocks?',['Blockly','Packet Tracer','Linux','JSON'],'Blockly is a visual way to learn programming.'],
+['Which formats do REST APIs often use to reply?',['XML or JSON','MP3 or MP4','PNG or JPG','DC or AC'],'The slides name XML and JSON as the response formats.'],
+['Arduino code is translated to machine code before it runs. What type of language is it?',['Compiled','Interpreted','Visual','Spoken'],'The Arduino IDE uses C/C++, which is compiled.']]},
+{n:9,t:'Networks, Fog and Cloud Computing',q:[
+['A car must brake at once when a child appears. Where should the data be processed?',['Fog, near the car','Cloud, in another country','A monthly report system','A backup data centre'],'A short delay could cause an accident, so process it at the edge.'],
+['A company wants 5 years of sales data stored and analysed. Which one fits best?',['Cloud computing','Fog computing','Bluetooth','An LDR'],'Cloud has large storage and strong processing power.'],
+['Your earbuds connect to your phone by Bluetooth. What network is this?',['PAN','LAN','WAN','VPN'],'A personal area network covers a few metres.'],
+['All computers in one school building are connected. What network is this?',['LAN','PAN','WAN','LPWAN'],'A LAN covers a small area such as a building.'],
+['A soil sensor on a far farm runs on a small battery. Which wireless fits best?',['LoRaWAN','Bluetooth','Wi-Fi','NFC'],'LoRaWAN is long range, low power and low data rate.'],
+['How does fog computing save bandwidth?',['It sends only useful data onward','It makes every cable thicker','It deletes all the sensor data','It sends each reading two times'],'Raw data is processed locally, so less travels over the network.'],
+['The Internet fails, but the local system still works. Which one makes this possible?',['Fog computing','Cloud computing only','A monthly backup','A web browser'],'Fog nodes can make decisions locally.'],
+['Which three words describe big data?',['Volume, velocity, variety','Voltage, value, version','Vision, voice, video','Virus, vertical, virtual'],'How much, how fast, and how many types.'],
+['You use an email app in your browser and install nothing. Which cloud service is this?',['SaaS','IaaS','PaaS','mPaaS'],'Software as a Service gives you finished software.'],
+['Why should IoT data be encrypted when it is sent?',['So others cannot read or change it','So it uses more electricity','So it moves the actuator faster','So the sensor becomes smaller'],'Unencrypted data can be intercepted or manipulated on the way.'],
+['Which wireless is low power and popular for smart home sensors?',['ZigBee','5G','Satellite','Ethernet'],'ZigBee has a 250 kbps rate and suits small, occasional messages.'],
+['What does a router do?',['Directs packets to their destination','Measures the room temperature','Turns signals into movement','Stores files for many years'],'Routing means finding the way for packets between networks.']]},
+{n:10,t:'IoT Applications in Business',q:[
+['Hackers keep sending fake commands to devices. Which pillar should be improved first?',['Security','Data Analytics','Network Connectivity','Application Enablement Platform'],'Attacks are a security problem.'],
+['A city wants lighting, parking and Wi-Fi to work on one platform. Which pillar?',['Application Enablement Platform','Fog Computing','Security','Data Analytics'],'This pillar lets different apps and services work together.'],
+['A manager must update 5,000 devices from one place. Which pillar?',['Management and Automation','Fog Computing','Network Connectivity','Data Analytics'],'It is about monitoring, configuring and updating many devices.'],
+['A shop studies data to find buying trends. Which pillar?',['Data Analytics','Security','Fog Computing','Network Connectivity'],'Data analytics finds meaning and patterns in data.'],
+['Which plane is the brain that makes forwarding decisions?',['Control plane','Data plane','Management plane','Cloud plane'],'The control plane decides, and the data plane moves the data.'],
+['A train sensor warns that a part will need service soon. What is this called?',['Predictive maintenance','Open-loop control','Horizontal marketing','Manual inspection'],'It helps workers fix the part before it breaks.'],
+['What can a home do in a smart grid?',['Generate power and give some back','Use power without any meter','Block other homes from power','Work only with fossil fuels'],'In a smart grid, consumers can also be producers.'],
+['Healthcare serves one specialised group of customers. Which market is it?',['Vertical','Horizontal','Parallel','Digital'],'Vertical markets serve specialised needs. Horizontal ones serve many industries.'],
+['What does M2M mean?',['Machine to machine','Mobile to manager','Memory to memory','Motor to metal'],'Machines communicate with each other, like sensors in a car.'],
+['You buy a new IoT camera. What is a good first step?',['Change the default password','Share the login with visitors','Turn off all future updates','Switch on every extra service'],'Default usernames and passwords are easy to guess.'],
+['With Intent-Based Networking, what does the engineer give the network?',['The goal to achieve','Every command by hand','A new set of cables','A list of passwords'],'You say what you want, and the system works out how.'],
+['Which IBN stage keeps checking that the goal is still met?',['Assurance','Translation','Activation','Encryption'],'The order is translation, activation, assurance.']]},
+{n:11,t:'Create an IoT Solution',q:[
+['Which step comes right after building a prototype?',['Test and refine','Inspire and empathise','Define and ideate','Buy a new office'],'Build it, test it, then improve it.'],
+['Why is the engineering design process a cycle?',['Steps can repeat to improve the design','Every project must take one full year','The steps must never be repeated','It is used only for bicycles'],'You can go back as many times as you need.'],
+['Which drawing shows the steps and decisions of a process?',['Flowchart','Electronic schematic','Business canvas','World map'],'Flowcharts use standard symbols to show a workflow.'],
+['Which drawing shows how components in a circuit are connected?',['Electronic schematic','Sequence diagram','Flowchart','Pie chart'],'A schematic uses standard symbols for components.'],
+['Which drawing shows messages between parts along a timeline?',['Sequence diagram','Electronic schematic','Floor plan','Flowchart'],'It shows who talks to whom, and when.'],
+['When should security be added to an IoT product?',['From the design phase','After the first attack','Only when it is sold','When a customer asks'],'Security should be included from the beginning.'],
+['How many Sustainable Development Goals (SDGs) are there?',['17','8','9','50'],'There were 8 MDGs in 2000, then 17 SDGs in 2015.'],
+['How many building blocks are in the Business Model Canvas?',['9','5','6','17'],'Examples are value proposition, channels and cost structure.'],
+['"Our app saves farmers water and time." Which canvas block is this?',['Value proposition','Cost structure','Key partnerships','Channels'],'It says what benefit the customer gets.'],
+['Which setting should be disabled on IoT devices if possible?',['UPnP','Encryption','Software updates','Certificates'],'The slides recommend disabling UPnP to reduce risk.']]}
+];
+</script><script>
+// a: Part A questions, same format as quiz.js (correct option FIRST).
+// b: Part B questions {i: situation, p: [{l: letter, q: question, s: [one line per mark]}], code: optional diagram}. c: Part C.
+const P=(l,q,...s)=>({l,q,s});
+const TESTS=[
+{a:[
+['What is the job of an actuator in an IoT system?',['To turn an electrical signal into a physical action','To collect data from the environment','To provide a wireless connection point','To analyse heavy data in the cloud'],'Actuator = action. Collecting data is the job of a sensor.'],
+['Which network type is used when a device connects by Bluetooth?',['Personal Area Network (PAN)','Local Area Network (LAN)','Wide Area Network (WAN)','The Internet'],'Bluetooth covers a few metres around a person.'],
+['Which technology processes data at the edge of the network to avoid bandwidth saturation?',['Fog computing','The Internet','Cloud computing','Wide Area Network (WAN)'],'"Edge" is the clue word for fog.'],
+['Which one best defines electronics?',['Controlling electricity using circuits and components','The study of mechanical energy and machines','The science of wireless communication only','The design of computer software'],'This matches the definition in Chp7.'],
+['Which formula is Ohm\'s Law?',['V = I × R','V = I + R','V = I / R','V = R − I'],'Voltage equals current times resistance.'],
+['What is the difference between analog and digital signals?',['Analog varies continuously; digital uses discrete values','Analog uses binary only; digital varies continuously','Digital varies continuously; analog does not','There is no difference between them'],'Think of a dimmer (analog) and an on/off switch (digital).'],
+['A smart traffic system must change lights with minimal delay. Which approach is most suitable?',['Fog computing','Cloud computing only','Batch processing','Centralised database'],'Real-time decisions need processing nearby.'],
+['A healthcare system sends vital signs continuously. What matters most when choosing fog or cloud?',['Latency requirement','Storage capacity','User interface design','Programming language'],'A late alert could harm the patient.'],
+['Which situation best suits cloud instead of fog?',['Long-term data analytics and storage','Emergency response system','Autonomous vehicle control','Real-time industrial automation'],'The other three need instant reactions.'],
+['Attackers often target device control commands. Which pillar should be strengthened first?',['Security','Data Analysis','Application Enablement Platform','Management and Automation'],'Cyberattacks are a security problem.'],
+['A rural clinic has unstable Internet. Which pillars best keep patient monitoring running?',['Fog Computing + Security','Network Connectivity + Data Analysis','Application Enablement Platform + Automation','Management and Automation + Cloud Storage'],'Fog works locally when the Internet fails, and security protects patient data.'],
+['A city joins lighting, traffic, Wi-Fi and security on one platform. Which pillar enables this most?',['Application Enablement Platform','Network Connectivity','Security','Fog Computing'],'Integrating many services is its main job.']],
+b:[
+{p:[P('a','Explain why fog computing is needed in IoT, instead of sending all data to the cloud.','Lower latency: data is processed near the device, so decisions are immediate.','Less bandwidth: only useful data goes to the cloud, not all raw data.','Better security or reliability: sensitive data stays local, and the system can work if the Internet fails.'),
+P('b','In a traditional network, an engineer configures each device manually. How does IBN change this?','The engineer states the goal (intent) instead of typing commands on every device.','The system translates the intent into network policies.','It applies the policies to all devices automatically, with less human error.','It keeps monitoring the network to make sure the goal is met.')]},
+{i:'A smart light uses an Arduino, an LDR and an LED. When it is dark, the LED turns ON. When it is bright, the LED stays OFF.',p:[P('a','What information does the Arduino get from the LDR, and why is it important?','It gets the light intensity as a changing electrical value.','It uses this value to decide whether the LED should be ON or OFF.'),
+P('b','Which component is the output device, and what is its function?','The LED is the output device.','It gives light when the Arduino sends it a signal in the dark.'),
+P('c','Explain step by step how the system controls the LED.','The LDR senses the light, and the Arduino reads its value.','The Arduino compares the value with a set threshold.','If dark, LED ON; if bright, LED OFF. Then it repeats.')]},
+{i:'A university wants an IoT energy system for many buildings. It needs immediate local decisions to save energy, and central analysis for monthly reports.',p:[P('a','Design an architecture using wireless communication, fog and cloud. Explain how each part helps.','Sensors measure electricity use, occupancy and temperature in each building.','Wireless (ZigBee, Wi-Fi or LoRaWAN) sends the readings without long cables.','A fog node in each building analyses data locally with low delay.','Actuators act at once, such as switching off lights in an empty room.','Fog sends only summaries, so it saves bandwidth and can work offline.','The cloud stores data from all buildings and makes monthly reports.','Together: fog gives fast local savings, and cloud supports long-term planning.')],code:'Sensors (smart meter, motion, temperature)\n      |  wireless: ZigBee / Wi-Fi / LoRaWAN\n      v\nFog node in each building ---> Actuators (lights, air-cond)\n      |  Internet: summaries only\n      v\nCloud: storage, analysis, monthly reports'},
+{i:'A shipping company tracks containers worldwide using IoT.',p:[P('a','Explain how IoT tracks containers across countries. Include one example and justify the sensor\'s function.','Each container has a device with GPS and sensors that collects location and condition.','The device sends data over cellular or satellite to the cloud, so staff can see it anywhere.','Example: a refrigerated container of vaccines reports its location and temperature.','The temperature sensor detects a change and triggers an alert before the goods spoil.'),
+P('b','Describe TWO communication technologies that let the devices send data globally.','Satellite: covers the open ocean, where there are no cell towers.','Cellular (4G/5G): covers wide areas on land and at ports.'),
+P('c','State ONE benefit of real-time tracking.','Fast response to delay, theft or damage (or similar).')]}],
+c:{i:'Build a traffic light with a Green LED on pin 3, Yellow LED on pin 4 and Red LED on pin 5. Green is ON for 5 seconds, Yellow for 2 seconds, Red for 5 seconds. Only one LED is ON at a time, and the sequence repeats.',p:[P('a','Declare the pin numbers using suitable names.','Three variables with the right pins: green 3, yellow 4, red 5.'),
+P('b','Write setup() with comments.','All three pins are set with pinMode(..., OUTPUT).','setup() is written correctly and has comments.'),
+P('c','Write loop() with comments.','Green is turned HIGH, then delay(5000).','Green is turned LOW before yellow starts.','Yellow is turned HIGH, then delay(2000).','Yellow is turned LOW before red starts.','Red is turned HIGH, then delay(5000).','Red is turned LOW, and the code has comments.'),
+P('d','State the purpose of delay in this program.','It keeps each LED ON for the required time before the next step.')],
+code:`int greenLED = 3;    // Green LED on pin 3
+int yellowLED = 4;   // Yellow LED on pin 4
+int redLED = 5;      // Red LED on pin 5
+
+void setup() {
+  pinMode(greenLED, OUTPUT);   // set all LEDs as output
+  pinMode(yellowLED, OUTPUT);
+  pinMode(redLED, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(greenLED, HIGH);   // green ON
+  delay(5000);                    // 5 seconds
+  digitalWrite(greenLED, LOW);    // green OFF
+
+  digitalWrite(yellowLED, HIGH);  // yellow ON
+  delay(2000);                    // 2 seconds
+  digitalWrite(yellowLED, LOW);   // yellow OFF
+
+  digitalWrite(redLED, HIGH);     // red ON
+  delay(5000);                    // 5 seconds
+  digitalWrite(redLED, LOW);      // red OFF
+}`}},
+
+{a:[
+['Which device measures a physical property such as temperature?',['Sensor','Actuator','Router','Relay'],'Sensors detect information from the physical world.'],
+['Which system uses feedback to correct its output?',['Closed-loop system','Open-loop system','Passive system','Series system'],'Feedback is what makes it closed loop.'],
+['A 9 V battery is connected to a 450 Ω resistor. What is the current?',['0.02 A','0.2 A','50 A','4050 A'],'I = V / R = 9 / 450 = 0.02 A.'],
+['Which board is used in the prototype phase because it needs no soldering?',['Breadboard','PCB','SD card','Heat sink'],'A PCB is permanent and used for production.'],
+['Which function in an Arduino sketch runs only once?',['setup()','loop()','delay()','analogRead()'],'setup() runs once when the board starts.'],
+['Which statement about the Raspberry Pi is correct?',['It is a computer that runs an operating system','It is a sensor that measures room light','It has many built-in analog input pins','It can only run a single Arduino sketch'],'It is a single-board computer and has no analog GPIO pins.'],
+['Which network covers a wide area such as several states?',['WAN','PAN','LAN','BLE'],'WAN means Wide Area Network.'],
+['A farm needs long range, low power and small data. Which technology is most suitable?',['LoRaWAN','Bluetooth','Wi-Fi','Ethernet'],'LoRaWAN is an LPWAN technology.'],
+['Which is an advantage of cloud computing?',['Large storage available on demand','No Internet connection is needed','The lowest delay for emergencies','All data stays inside the sensor'],'Cloud gives shared resources on demand, with pay-as-you-go cost.'],
+['Which 3 Vs describe big data?',['Volume, velocity, variety','Voltage, volume, value','Velocity, vision, voltage','Variety, version, virtual'],'Amount, speed and types of data.'],
+['A factory wants to know when a machine will fail before it happens. What should it use?',['Predictive maintenance','Open-loop control','Digital signage','Manual log books'],'Sensor data shows when service is needed.'],
+['Which plane is used to configure a device and update its software?',['Management plane','Data plane','Control plane','Power plane'],'Management = configure and update.']],
+b:[
+{p:[P('a','Explain THREE differences between fog and cloud computing.','Location: fog is near the devices, cloud is in remote data centres.','Latency: fog has low delay, cloud has higher delay.','Capacity or use: fog is for quick local decisions, cloud is for large storage and analysis.'),
+P('b','Explain open-loop and closed-loop control systems, with ONE example for each.','Open loop has no feedback, so it does not check its result.','Example: a toaster or a sprinkler on a timer.','Closed loop uses feedback to adjust its output.','Example: an air conditioner that measures the room temperature.')]},
+{i:'A smart fan uses an Arduino, a temperature sensor and a fan connected through a relay. The fan turns ON when the room is hot.',p:[P('a','Identify the input device and explain its function.','The temperature sensor is the input device.','It measures the room temperature and sends the value to the Arduino.'),
+P('b','Explain why a relay is used between the Arduino and the fan.','The fan needs more current or voltage than an Arduino pin can give.','A relay lets the small Arduino signal switch the larger current safely.'),
+P('c','Explain step by step how the system works.','The Arduino reads the temperature from the sensor.','It compares the reading with a set limit.','If hot, it switches the relay and fan ON; if not, OFF. Then it repeats.')]},
+{i:'A farmer has a large farm with weak Internet. He wants automatic watering when soil is dry, and a yearly report on water use.',p:[P('a','Design a smart farming architecture using sensors, wireless, fog and cloud. Explain each part.','Soil moisture (and weather) sensors measure conditions around the farm.','LoRaWAN connects them because it is long range and low power.','A gateway or fog node on the farm collects and analyses the readings.','The fog node opens the water valve (actuator) quickly when soil is dry.','Watering continues if the Internet fails, because decisions are local.','The cloud stores data for the long term and makes the yearly report.','Benefit: saves water and labour, and helps the farmer plan.')],code:'Soil moisture sensors\n      |  LoRaWAN\n      v\nFog node / gateway on the farm ---> Actuator (water valve)\n      |  Internet when available: summaries\n      v\nCloud: storage, yearly report, phone app'},
+{i:'A hospital wants to monitor elderly patients at home using IoT.',p:[P('a','Explain how IoT can monitor these patients. Include one example of a sensor and its function.','A wearable device collects health data from the patient at home.','Data is sent through a phone or home gateway to the hospital.','Example: a heart rate sensor measures the heartbeat continuously.','If the reading is abnormal, doctors or family get an alert quickly.'),
+P('b','State TWO suitable wireless technologies and why.','Bluetooth Low Energy: low power, connects the wearable to a phone nearby.','Wi-Fi or 4G/5G: sends the data from the home to the hospital.'),
+P('c','State ONE way to protect patient data.','Encrypt it, use strong passwords, or limit who can access it (any one).')]}],
+c:{i:'Build an automatic night light. The LDR is on analog pin A0 and the LED is on digital pin 9. A reading below 400 means dark. The LED is ON when dark and OFF when bright. Check every half second.',p:[P('a','Declare the pins using suitable names.','LDR is A0 and LED is 9, with clear names.'),
+P('b','Write setup() with comments.','The LED pin is set as OUTPUT using pinMode.','setup() is written correctly and has comments.'),
+P('c','Write loop() with comments.','Reads the LDR using analogRead().','Stores the reading in a variable.','Uses if (reading < 400) correctly.','Turns the LED HIGH when dark.','Uses else to turn the LED LOW when bright.','Has delay(500), and the code has comments.'),
+P('d','Why is analogRead() used, and not digitalRead()?','Light changes continuously, so the LDR gives a range of values, not only 0 or 1.')],
+code:`int ldrPin = A0;    // LDR on analog pin A0
+int ledPin = 9;     // LED on pin 9
+
+void setup() {
+  pinMode(ledPin, OUTPUT);   // LED is an output
+}
+
+void loop() {
+  int light = analogRead(ldrPin);  // read light, 0 to 1023
+  if (light < 400) {               // dark?
+    digitalWrite(ledPin, HIGH);    // LED ON
+  } else {                         // bright
+    digitalWrite(ledPin, LOW);     // LED OFF
+  }
+  delay(500);                      // check every half second
+}`}},
+
+{a:[
+['In an automatic door, which part is the actuator?',['The motor that moves the door','The sensor that sees a person','The program inside the board','The Wi-Fi signal in the mall'],'The motor makes the physical movement.'],
+['Which protocol is lightweight and suits remote IoT devices?',['MQTT','HDMI','Blockly','PCB'],'MQTT is a messaging protocol with little overhead.'],
+['A circuit has I = 0.03 A and R = 300 Ω. What is the voltage?',['9 V','10,000 V','0.9 V','90 V'],'V = I × R = 0.03 × 300 = 9 V.'],
+['In which circuit does current split into separate paths?',['Parallel circuit','Series circuit','Open circuit','Broken circuit'],'Each branch gets its own share of the current.'],
+['What happens to an LDR when light increases?',['Its resistance decreases','Its resistance increases','It produces its own light','It becomes a motor'],'More light means less resistance.'],
+['Which structure repeats code while a condition is true?',['WHILE loop','IF-THEN','Variable','Module'],'WHILE keeps going until the condition becomes false.'],
+['Which one belongs to fog computing?',['A local gateway stops a machine at once','A data centre stores ten years of data','A website sells computing by the hour','A bank rents software over the Internet'],'Local and immediate means fog.'],
+['Which cloud model gives finished software to users?',['SaaS','IaaS','PaaS','LoRaWAN'],'Software as a Service, such as web email.'],
+['Which device directs packets between networks?',['Router','Sensor','Relay','Solenoid'],'Routing sends packets towards their destination.'],
+['Smart street lights show patterns in energy use. Which pillar finds these patterns?',['Data Analytics','Security','Network Connectivity','Fog Computing'],'Patterns and trends point to data analytics.'],
+['Which industry is a vertical market?',['Healthcare','Security services','Information technology support','Finance for all industries'],'Healthcare serves specialised needs.'],
+['Which action best improves IoT device security?',['Update firmware and change default passwords','Use the same password on every device','Leave all unused services switched on','Allow anyone to manage the devices'],'These are recommendations from Chp10.']],
+b:[
+{p:[P('a','Explain the functions of a sensor, a controller and an actuator.','Sensor: measures something physical and sends the data.','Controller: receives the data, decides, and connects to the network.','Actuator: turns the electrical signal into physical action.'),
+P('b','State FOUR of the six Cisco IoT pillars and explain each briefly.','Network Connectivity: connects devices.','Fog Computing: processes data near the devices.','Security: protects devices and data.','Data Analytics: finds meaning in data. (Also accept Management and Automation, or Application Enablement Platform.)')]},
+{i:'A smart dustbin uses an Arduino, a distance sensor and a servo motor. The lid opens when a hand comes near.',p:[P('a','What data does the distance sensor give, and why is it needed?','It gives the distance between the bin and an object.','The Arduino uses it to decide if a hand is near enough to open the lid.'),
+P('b','Name the actuator and explain its function.','The servo motor is the actuator.','It turns the signal from the Arduino into movement to open and close the lid.'),
+P('c','Explain step by step how the lid works.','The sensor measures the distance, and the Arduino reads it.','The Arduino compares it with a set distance, such as 20 cm.','If near, the servo opens the lid; if not, it stays closed. Then it repeats.')]},
+{i:'A factory wants machines to stop at once when overheating, and managers want yearly performance reports from three factories.',p:[P('a','Design an IoT architecture using a network, fog and cloud. Explain how each part helps.','Temperature and vibration sensors watch each machine.','A reliable network (industrial Ethernet or Wi-Fi) carries the readings.','A fog node inside each factory analyses the data in real time.','The fog node stops the overheating machine at once through a relay or actuator.','Only summaries go out, which saves bandwidth and protects sensitive data.','The cloud combines data from three factories for yearly reports.','Cloud analysis supports predictive maintenance and long-term planning.')],code:'Sensors on machines (temperature, vibration)\n      |  industrial Ethernet / Wi-Fi\n      v\nFog node in each factory ---> Actuator (stop machine, alarm)\n      |  Internet: summaries only\n      v\nCloud: 3 factories, yearly reports, prediction'},
+{i:'A city has heavy traffic and not enough parking.',p:[P('a','Explain how a smart parking system works. Include one sensor and its function.','Sensors are placed at each parking space.','Example: an ultrasonic or magnetic sensor detects whether a car is there.','Data is sent over a wireless network to a central platform.','Drivers see empty spaces in an app, so they stop driving around to search.'),
+P('b','State TWO other smart city services that use IoT.','Smart lighting, which saves energy.','Smart traffic control or public Wi-Fi (or waste, safety).'),
+P('c','State ONE benefit to the city.','Less traffic, pollution or wasted time (any one).')]}],
+c:{i:'Build an emergency light. A Red LED is on pin 8 and a Blue LED is on pin 9. Red is ON for half a second while Blue is OFF. Then Blue is ON for half a second while Red is OFF. This repeats.',p:[P('a','Declare the pins using suitable names.','Red is 8 and Blue is 9, with clear names.'),
+P('b','Write setup() with comments.','Both pins are set as OUTPUT using pinMode.','setup() is written correctly and has comments.'),
+P('c','Write loop() with comments.','Red is turned HIGH first.','Blue is LOW at the same time.','delay(500) is used.','Red is then turned LOW.','Blue is turned HIGH.','A second delay(500) is used, and the code has comments.'),
+P('d','What happens if both delay() lines are removed?','The LEDs switch too fast to see, so both look ON (dimmer) all the time.')],
+code:`int redLED = 8;     // Red LED on pin 8
+int blueLED = 9;    // Blue LED on pin 9
+
+void setup() {
+  pinMode(redLED, OUTPUT);    // both LEDs are outputs
+  pinMode(blueLED, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(redLED, HIGH);   // red ON
+  digitalWrite(blueLED, LOW);   // blue OFF
+  delay(500);                   // half a second
+
+  digitalWrite(redLED, LOW);    // red OFF
+  digitalWrite(blueLED, HIGH);  // blue ON
+  delay(500);                   // half a second
+}`}},
+
+{a:[
+['What is a process in a control system?',['Steps taken to get a desired result','A cable between two devices','A type of battery','A wireless password'],'A process is a series of steps or actions.'],
+['Which connection model includes a gateway?',['Device to gateway to cloud','Device to device only','Battery to resistor','Sensor to actuator only'],'The gateway sits between local devices and the cloud.'],
+['A 5 V supply gives 0.01 A through a resistor. What is its resistance?',['500 Ω','0.05 Ω','50 Ω','5.01 Ω'],'R = V / I = 5 / 0.01 = 500 Ω.'],
+['Which component is passive?',['Resistor','Transistor','Microcontroller','LED driver chip'],'Passive components cannot control current flow.'],
+['Which command sets pin 7 as an output?',['pinMode(7, OUTPUT);','digitalWrite(7, HIGH);','digitalRead(7);','delay(7);'],'pinMode sets the direction of a pin.'],
+['What does a compiler do?',['Turns code into binary that can run','Measures light and heat in a room','Sends messages between two sensors','Draws the circuit on a breadboard'],'Compiled languages, such as C, need a compiler.'],
+['Which wireless standard has a 250 kbps rate and suits home automation?',['ZigBee','LTE','Wi-Fi','Satellite'],'ZigBee is low power with a low data rate.'],
+['Why does fog computing improve security?',['Sensitive data can stay near its source','It removes the need for all passwords','It publishes the data on a website','It stops every device from connecting'],'Less data travels, so there is less chance of interception.'],
+['A video company needs huge storage for many years. What should it use?',['Cloud computing','Fog computing','An Arduino','A PAN'],'Large, long-term storage suits the cloud.'],
+['Which protocol pair is made for low-power IoT devices?',['CoAP and MQTT','HDMI and USB','AC and DC','IaaS and SaaS'],'Both suit limited power and connectivity.'],
+['Solar homes give extra electricity back to the network. What is this system?',['Smart grid','Smart parking','Connected healthcare','Converged office'],'In a smart grid, consumers can also produce power.'],
+['A company configures and monitors 2,000 sensors from one dashboard. Which pillar is this?',['Management and Automation','Security','Fog Computing','Data Analytics'],'Configuring and monitoring many devices is management.']],
+b:[
+{p:[P('a','Explain THREE reasons why it is difficult to secure IoT devices.','The number of devices is growing quickly.','They are often in unusual or open places, so people can reach them.','Many cannot be upgraded or patched. (Also accept changing type and amount of data.)'),
+P('b','Compare Arduino and Raspberry Pi. Give FOUR differences.','Arduino is a microcontroller; Raspberry Pi is a single-board computer.','Arduino runs one sketch; the Pi runs a full operating system.','Arduino has analog input pins; the Pi does not.','Arduino suits real-time sensor control; the Pi suits networking and heavier processing.')]},
+{i:'A smart doorbell uses an Arduino, a push button, an LED and a buzzer. When the button is pressed, the LED lights and the buzzer sounds.',p:[P('a','Identify the input device and explain its function.','The push button is the input device.','It tells the Arduino whether someone is pressing it.'),
+P('b','Is the button signal analog or digital? Explain.','It is digital.','It has only two states: pressed or not pressed (HIGH or LOW).'),
+P('c','Explain step by step how the doorbell works.','The Arduino reads the state of the button.','If pressed, it sends HIGH to the LED and buzzer.','If not pressed, both stay OFF. Then it checks again.')]},
+{i:'A hospital has many wards. Nurses need instant alerts when a patient\'s condition is dangerous. Doctors need long-term health records.',p:[P('a','Design an IoT architecture using wireless, fog and cloud. Explain how each part helps.','Wearable sensors measure heart rate, oxygen and temperature.','Bluetooth or Wi-Fi sends data without cables, so patients can move.','A fog node in the hospital checks the data in real time.','It alerts nurses at once if a reading is dangerous.','Alerts still work if the Internet fails, because processing is local.','The cloud keeps long-term records and lets doctors study trends.','Security, such as encryption and access control, protects patient data.')],code:'Wearable sensors (heart rate, oxygen, temperature)\n      |  Bluetooth / Wi-Fi\n      v\nFog node in the hospital ---> Alarm and nurse station\n      |  Internet, encrypted\n      v\nCloud: long-term records, trends'},
+{i:'An electricity company wants to replace old meters with smart meters.',p:[P('a','Explain how smart meters help in a smart grid. Include one example.','A smart meter measures electricity use automatically.','It sends readings through a network, so nobody visits the house.','The company sees demand in near real time and can balance the supply.','Example: a home with solar panels sends extra power to the grid, and the meter records it.'),
+P('b','State TWO challenges in the energy sector.','Energy consumption is rising quickly.','There is pressure to use low-carbon energy instead of fossil fuels.'),
+P('c','State ONE benefit for customers.','They can see their usage and lower their bill (or similar).')]}],
+c:{i:'Build a doorbell. The push button is on pin 2 and reads HIGH when pressed (it has a pull-down resistor). The LED is on pin 13 and the active buzzer is on pin 8. When pressed, both turn ON for 1 second, then OFF.',p:[P('a','Declare the pins using suitable names.','Button is 2, LED is 13 and buzzer is 8, with clear names.'),
+P('b','Write setup() with comments.','The button is set as INPUT.','The LED and buzzer are set as OUTPUT, with comments.'),
+P('c','Write loop() with comments.','Reads the button using digitalRead().','Uses if to check whether it is HIGH (with ==).','Turns the LED HIGH.','Turns the buzzer HIGH.','Uses delay(1000).','Turns both LOW, and the code has comments.'),
+P('d','Why is the button set as INPUT and not OUTPUT?','The Arduino reads a signal from it and does not send power to it.')],
+code:`int buttonPin = 2;   // button on pin 2
+int ledPin = 13;     // LED on pin 13
+int buzzerPin = 8;   // buzzer on pin 8
+
+void setup() {
+  pinMode(buttonPin, INPUT);    // read the button
+  pinMode(ledPin, OUTPUT);      // control the LED
+  pinMode(buzzerPin, OUTPUT);   // control the buzzer
+}
+
+void loop() {
+  int pressed = digitalRead(buttonPin);  // read the button
+  if (pressed == HIGH) {                 // is it pressed?
+    digitalWrite(ledPin, HIGH);          // LED ON
+    digitalWrite(buzzerPin, HIGH);       // buzzer ON
+    delay(1000);                         // 1 second
+  }
+  digitalWrite(ledPin, LOW);             // LED OFF
+  digitalWrite(buzzerPin, LOW);          // buzzer OFF
+}`}},
+
+{a:[
+['A sprinkler waters the garden at 7 am even when it rains. What system is it?',['Open loop','Closed loop','PID','Smart grid'],'It never checks the soil or weather, so there is no feedback.'],
+['What is metadata?',['Data about data','Data that is deleted','Data on paper only','Data with no meaning'],'Example: the time and place stored with a photo.'],
+['A 12 V supply is connected to a 2 kΩ resistor. What is the current?',['0.006 A','6 A','24 A','0.6 A'],'2 kΩ = 2000 Ω. I = 12 / 2000 = 0.006 A (6 mA).'],
+['Which current changes direction periodically?',['AC','DC','LED','PCB'],'AC reverses direction. DC flows one way.'],
+['Which phase comes after the prototype phase?',['Production phase','Design phase','Concept phase','Research phase'],'Design, then prototype, then production.'],
+['Which line correctly waits for 2 seconds?',['delay(2000);','delay(2);','Delay(2000);','delay(200);'],'delay() is in milliseconds, and small letters matter.'],
+['What does a REST API use to exchange data?',['HTTP','Bluetooth','Solder','Voltage'],'REST APIs use HTTP-based requests.'],
+['Which device connects a small office network to the Internet?',['Router','LDR','Servo','Breadboard'],'It acts as the default gateway for the office.'],
+['Drones must avoid obstacles instantly. Where should the data be processed?',['On or near the drone','In a cloud far away','On a monthly report','In a printed manual'],'Instant decisions need edge or fog processing.'],
+['Which statement about 5G is correct?',['It covers wide areas with high bandwidth','It works only within one metre','It is a type of soil sensor','It uses copper cables only'],'It is a cellular technology with wide coverage.'],
+['Which plane receives data and forwards it to the next device?',['Data plane','Control plane','Management plane','Security plane'],'The data plane carries the traffic.'],
+['A building joins its phone, lighting and security networks into one. What is this called?',['Converged network','Personal area network','Open-loop network','Vertical market'],'Separate networks become one, which is easier to manage.']],
+b:[
+{p:[P('a','Explain volume, velocity and variety in big data.','Volume: the amount of data stored and moved.','Velocity: the speed at which data is generated.','Variety: the different types of data, which may not be ready to use.'),
+P('b','Explain the three stages of Intent-Based Networking and give ONE benefit.','Translation: turns the business goal into network policies.','Activation: applies the policies across the network automatically.','Assurance: keeps checking that the goal is met.','Benefit: saves time or reduces human error.')]},
+{i:'A smart irrigation system uses an Arduino, a soil moisture sensor and a water pump connected through a relay.',p:[P('a','What does the sensor measure, and why is it important?','It measures how much water is in the soil.','The Arduino uses it to decide whether the plant needs water.'),
+P('b','Is this open loop or closed loop if it measures the soil again after watering? Explain.','It is closed loop.','It uses feedback: the new soil reading decides whether to continue or stop.'),
+P('c','Explain step by step how the system works.','The Arduino reads the soil moisture value.','It compares the value with a set dry limit.','If dry, the relay turns the pump ON; if wet, OFF. Then it repeats.')]},
+{i:'A bus company wants to show passengers live arrival times, react quickly to engine problems, and plan better routes every year.',p:[P('a','Design an IoT architecture using sensors, wireless, fog and cloud. Explain how each part helps.','GPS and engine sensors collect location and engine condition.','4G/5G is used because buses move over a wide area.','An onboard computer (fog or edge) analyses engine data on the bus.','It warns the driver at once if the engine is overheating.','Only important data is sent, which saves bandwidth.','The cloud collects data from all buses and sends arrival times to the app.','Stored data is analysed to plan better routes each year.')],code:'GPS + engine sensors on each bus\n      |  wired inside the bus\n      v\nOnboard computer (fog/edge) ---> Driver warning\n      |  4G / 5G\n      v\nCloud: all buses, route analysis ---> Passenger app'},
+{i:'A supermarket wants to keep frozen food safe using IoT.',p:[P('a','Explain how IoT can monitor the freezers. Include one sensor and its function.','Each freezer has a sensor connected to a controller.','Example: a temperature sensor measures the freezer all the time.','Data is sent over Wi-Fi or ZigBee to a local gateway.','If it is too warm, staff get an alert before the food spoils.'),
+P('b','State TWO security steps for these devices.','Change default usernames and passwords.','Update firmware regularly (or put devices on a separate network).'),
+P('c','State ONE business benefit.','Less food waste, lower cost or safer food (any one).')]}],
+c:{i:'Build a heat alarm. The temperature sensor is on analog pin A1, the fan relay is on pin 7 and a Red LED is on pin 6. A reading above 600 means too hot. When hot, the fan and LED turn ON. Otherwise both are OFF. Check every 1 second. The relay turns ON with HIGH.',p:[P('a','Declare the pins using suitable names.','Sensor is A1, fan is 7 and LED is 6, with clear names.'),
+P('b','Write setup() with comments.','The fan and LED pins are set as OUTPUT.','setup() is written correctly and has comments.'),
+P('c','Write loop() with comments.','Reads the sensor using analogRead().','Uses if (reading > 600) correctly.','Turns the fan HIGH when hot.','Turns the LED HIGH when hot.','Uses else to turn both LOW.','Has delay(1000), and the code has comments.'),
+P('d','What is the purpose of the else part?','It turns the fan and LED OFF when the reading is not above 600.')],
+code:`int tempPin = A1;   // temperature sensor on A1
+int fanPin = 7;     // fan relay on pin 7
+int ledPin = 6;     // Red LED on pin 6
+
+void setup() {
+  pinMode(fanPin, OUTPUT);   // fan and LED are outputs
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  int temp = analogRead(tempPin);  // read the sensor
+  if (temp > 600) {                // too hot?
+    digitalWrite(fanPin, HIGH);    // fan ON
+    digitalWrite(ledPin, HIGH);    // LED ON
+  } else {                         // not hot
+    digitalWrite(fanPin, LOW);     // fan OFF
+    digitalWrite(ledPin, LOW);     // LED OFF
+  }
+  delay(1000);                     // check every second
+}`}},
+
+{a:[
+['Which list is in the correct order for an automatic light?',['Sensor, controller, actuator','Actuator, sensor, controller','Controller, actuator, sensor','Actuator, controller, sensor'],'Sense first, then decide, then act.'],
+['Which controller uses only the difference between measured and desired output?',['Proportional (P)','PI','PID','Open loop'],'PI adds history, and PID also adds the rate of change.'],
+['If resistance goes up and voltage stays the same, what happens to current?',['It decreases','It increases','It stays the same','It becomes AC'],'I = V / R, so a bigger R gives a smaller I.'],
+['Which signal has only two values?',['Digital','Analog','Continuous','Temperature'],'Digital is on or off, 1 or 0.'],
+['What does digitalWrite(5, LOW) do to an LED on pin 5?',['Turns it OFF','Turns it ON','Reads its value','Sets it as an input'],'LOW removes the power, if the LED is wired from the pin to ground.'],
+['Which statement about Python is correct?',['Indentation is important','It must be soldered first','It works only on Arduino','It uses coloured blocks only'],'Indentation shows which lines belong together.'],
+['Which one is a short-range technology used by wearables and beacons?',['Bluetooth Low Energy','LoRaWAN','5G','Satellite'],'BLE is low power, so batteries last a long time.'],
+['Which task is best done at the fog layer?',['Locking a door when danger is detected','Comparing sales from the last ten years','Keeping a backup of all company files','Training staff with online videos'],'Danger needs an immediate local reaction.'],
+['A start-up rents virtual servers and storage. Which cloud model is this?',['IaaS','SaaS','PAN','M2M'],'Infrastructure as a Service rents basic computing resources.'],
+['Which one is NOT a Cisco IoT pillar?',['Social Media Marketing','Fog Computing','Data Analytics','Network Connectivity'],'The other three are among the six pillars.'],
+['A town has few doctors. Which solution helps patients most?',['Remote care by video and sensors','Smart parking near the town hall','A faster assembly line for cars','More street lights on the road'],'Connected healthcare brings care to remote places.'],
+['Why put IoT devices on a separate network or VLAN?',['An attack is less likely to spread','The devices will look more modern','The sensors will measure more heat','The devices will need no power'],'Separating them helps to contain a problem.']],
+b:[
+{p:[P('a','Explain THREE factors to consider when choosing a wireless technology.','Range: how far the signal must travel.','Bandwidth: how much data must be sent.','Power use: whether the device runs on a battery. (Also accept location.)'),
+P('b','Explain the control, data and management planes, and give ONE way to secure any plane.','Control plane: makes forwarding decisions.','Data plane: receives and forwards data.','Management plane: used to configure and update the device.','Example: use strong passwords, encryption or the latest patches.')]},
+{i:'A smart security light uses an Arduino, a motion sensor (PIR) and a lamp connected through a relay. The lamp turns ON when someone walks past.',p:[P('a','What information does the motion sensor give, and why is it needed?','It tells the Arduino whether movement is detected.','The Arduino uses it to decide whether to turn on the lamp.'),
+P('b','Name the output device and explain its function.','The lamp is the output device.','It lights the area when the Arduino switches the relay on.'),
+P('c','Explain step by step how the system works.','The PIR sensor checks for movement, and the Arduino reads it.','If there is movement, the Arduino switches the relay and lamp ON.','After a set time, or with no movement, it turns OFF and checks again.')]},
+{i:'A shopping mall wants to save electricity on lights and air-conditioning, react at once to smoke, and compare energy use each month.',p:[P('a','Design an IoT architecture using wireless, fog and cloud. Explain how each part helps.','Motion, temperature and smoke sensors watch each zone.','ZigBee or Wi-Fi connects many sensors without new cables.','A fog node in the mall processes the readings locally with low delay.','It triggers the alarm at once when smoke is detected.','It also adjusts lights and air-conditioning through actuators.','The cloud stores the data and compares energy use every month.','Overall: safer and cheaper, and it still reacts if the Internet fails.')],code:'Motion, temperature and smoke sensors\n      |  ZigBee / Wi-Fi\n      v\nFog node in the mall ---> Alarm, lights, air-cond\n      |  Internet: summaries only\n      v\nCloud: storage, monthly comparison'},
+{i:'A delivery company wants to track its motorcycles in Malaysia.',p:[P('a','Explain how IoT can track the motorcycles. Include one sensor or module and its function.','Each motorcycle carries a small tracking device.','Example: a GPS module finds the location of the motorcycle.','The location is sent through the 4G/5G network to the cloud.','Managers and customers see it live on a map or app.'),
+P('b','Explain why Bluetooth alone is not suitable, and name a better technology.','Bluetooth covers only a short range.','4G/5G is better because it covers a wide area and supports movement.'),
+P('c','State ONE benefit to customers.','They know when the parcel will arrive (or similar).')]}],
+c:{i:'Build a pedestrian crossing light. The Red LED is on pin 10 and the Green LED is on pin 11. Red is ON for 8 seconds. Then Green is ON for 5 seconds. Then Green blinks 3 times (half a second ON, half a second OFF). The sequence repeats.',p:[P('a','Declare the pins using suitable names.','Red is 10 and Green is 11, with clear names.'),
+P('b','Write setup() with comments.','Both pins are set as OUTPUT using pinMode.','setup() is written correctly and has comments.'),
+P('c','Write loop() with comments.','Red is HIGH, then delay(8000).','Red is LOW before green starts.','Green is HIGH, then delay(5000), then LOW.','A for loop (or repeated code) runs exactly 3 times.','Inside it, green goes LOW and HIGH with delay(500) for each.','Green ends LOW before red starts, and the code has comments.'),
+P('d','Why is a for loop useful here?','It repeats the blink 3 times without writing the same code 3 times.')],
+code:`int redLED = 10;     // Red LED on pin 10
+int greenLED = 11;   // Green LED on pin 11
+
+void setup() {
+  pinMode(redLED, OUTPUT);     // both LEDs are outputs
+  pinMode(greenLED, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(redLED, HIGH);    // red ON: stop
+  delay(8000);                   // 8 seconds
+  digitalWrite(redLED, LOW);     // red OFF
+
+  digitalWrite(greenLED, HIGH);  // green ON: walk
+  delay(5000);                   // 5 seconds
+  digitalWrite(greenLED, LOW);   // green OFF
+  delay(500);                    // short gap before blinking
+
+  for (int i = 0; i < 3; i++) {  // blink 3 times
+    digitalWrite(greenLED, HIGH);
+    delay(500);
+    digitalWrite(greenLED, LOW);
+    delay(500);
+  }
+}`}},
+
+// Set 7: the second Jan 2026 paper
+{a:[
+['What does "digital transformation" mean in IoT?',['Applying digital technology so business and industry can innovate','Converting paper documents into digital PDF files','Increasing the number of devices connected to the Internet','Using fog computing to store large amounts of data'],'It is about using technology to improve and innovate, not only changing paper into files.'],
+['What is the main advantage of Intent-Based Networking (IBN)?',['Devices configure themselves to fulfil a business rule','It creates physical cables to connect the devices','Administrators must type code for every single router','It stops employees from moving to other locations'],'You state the goal, and the network configures itself.'],
+['Which technology processes data at the edge to avoid bandwidth saturation?',['Fog computing','The Internet','Cloud computing','Wide Area Network (WAN)'],'"Edge" is the clue word for fog.'],
+['Which one best defines electronics?',['Controlling electricity using circuits and components','The study of mechanical energy and machines','The science of wireless communication only','The design of computer software'],'This matches the definition in Chp7.'],
+['Which formula is Ohm\'s Law?',['V = I × R','V = I + R','V = I / R','V = R − I'],'Voltage equals current times resistance.'],
+['Which statement separates analog circuits from digital circuits?',['Analog varies continuously; digital uses discrete values','Analog uses binary only; digital varies continuously','Digital varies continuously; analog does not','Both use the same type of signals'],'Think of a dimmer (analog) and an on/off switch (digital).'],
+['Farm devices send small data over long distances. Which wireless is most suitable?',['LoRaWAN','WiFi','Bluetooth','5G'],'LoRaWAN is long range, low power and low data rate.'],
+['Which factor affects how fast data is transmitted in a wireless network?',['Bandwidth','Latency','Authentication','Encryption key'],'Bandwidth is how much data can be sent per second. Latency is the delay.'],
+['What is the main goal of encryption in wireless communication?',['Protect data from attackers','Increase signal strength','Reduce battery usage','Increase network speed'],'Encrypted data cannot be read without the key.'],
+['What does a global IoT solution allow devices to do?',['Communicate across countries via the Internet','Work only inside one building','Store all of their data locally only','Work without using any network'],'Global means it works in different countries.'],
+['Which practice improves IoT device security?',['Regular firmware updates','Using default passwords','Disabling updates','Opening all network ports'],'Updates fix known security weaknesses.'],
+['What is IoT market growth strongly related to?',['The number of connected devices','The number of printed books','The size of hard disks','The number of keyboards'],'More connected devices means a bigger market.']],
+b:[
+{p:[P('a','Explain why fog computing is needed in IoT, instead of sending all data to the cloud.','Lower latency: data is processed nearby, so decisions are immediate.','Less bandwidth: only useful data goes to the cloud.','Better security or reliability: sensitive data stays local, and the system can work if the Internet fails.'),
+P('b','In a traditional network, an engineer configures each device manually. How does IBN change this?','The engineer states the goal (intent) instead of configuring each device.','Translation: the system turns the intent into network policies.','Activation: it applies the policies to all devices automatically, with less human error.','Assurance: it keeps checking that the goal is met.')]},
+{i:'A smart greenhouse uses an Arduino, a temperature sensor and a fan. Above 30°C, the fan turns ON. At 30°C or below, the fan stays OFF.',p:[P('a','Identify one sensor and one actuator in this system.','Sensor: the temperature sensor.','Actuator: the fan.'),
+P('b','Explain how the microcontroller uses the sensor data to control the fan.','The sensor measures the air temperature and sends a signal to the Arduino.','The Arduino reads the signal and gets the temperature value.','It compares the value with the threshold, 30°C.','Above 30°C the fan turns ON; at 30°C or below it stays OFF.','The process repeats continuously, so control is automatic (closed loop).')]},
+{i:'A flood monitoring system is used in remote farming areas. Water level sensors send small data over long distances. Nearby communities need real-time alerts, and authorities need long-term analysis.',p:[P('a','Propose an architecture using networking, fog and cloud. Justify how it gives low latency, efficient data transmission and scalability.','Water level sensors measure the river level.','LoRaWAN sends small data over long distances with low power.','A fog node near the river compares the level with a danger limit.','A siren or SMS alerts people at once, and the cloud stores data for long-term analysis.','Low latency: the fog node decides locally, without waiting for the cloud.','Efficient transmission: messages are small, and only summaries go to the cloud.','Scalability: more sensors and gateways can be added, and cloud storage can grow.')],code:'Water level sensors\n      |  LoRaWAN\n      v\nGateway / fog node nearby ---> Siren, SMS to community\n      |  4G: summaries only\n      v\nCloud: storage, analysis, dashboard for authorities'},
+{i:'A shipping company tracks containers worldwide using IoT.',p:[P('a','Explain how IoT tracks containers across countries. Include one example and justify the sensor\'s function.','Each container has GPS and sensors that collect its location and condition.','Data goes over cellular or satellite to the cloud, so staff can see it from any country.','Example: a refrigerated vaccine container reports its location and temperature.','The temperature sensor detects a change and triggers an alert before the goods spoil.'),
+P('b','Describe TWO communication technologies that let the devices send data globally.','Satellite: covers the open ocean.','Cellular (4G/5G): covers wide areas on land and at ports.'),
+P('c','State ONE benefit of real-time tracking.','Fast response to delay, theft or damage (or similar).')]}],
+c:{i:'Build a cooling system for a server power supply. The fan is on pin D1, the temperature sensor on D3 and the LED on D5. Initial state: print "Normal Temperature" and run the fan at PWM 100. When the sensor sends HIGH: print "HIGH Temperature", run the fan at PWM 255 and turn the LED ON. When it is no longer hot: turn the LED OFF and return to the initial state. Serial uses 115200 baud.',p:[P('a','Declare the variables, then write setup() with the serial interface, pins and initial state.','Variables are declared with the right pins: fan D1, sensor D3, LED D5.','Serial.begin(115200) is used, with fan and LED as OUTPUT and sensor as INPUT.','Initial state: prints "Normal Temperature" and uses analogWrite(fan, 100).'),
+P('b','Write loop() to read the sensor and control the system.','Reads the sensor using digitalRead().','Uses if (state == HIGH) and prints "HIGH Temperature".','Sends PWM 255 to the fan and turns the LED ON.','Uses else to turn the LED OFF and return to the initial state (message and PWM 100).'),
+P('c','Differentiate between compiled and interpreted languages.','Compiled: the whole program is translated to machine code before it runs, such as C++.','Interpreted: another program reads and runs the code directly, such as Python.'),
+P('d','What type of programming language does the Arduino IDE use?','C/C++, which is a compiled language.')],
+code:`int fanPin = D1;       // fan
+int sensorPin = D3;    // temperature sensor
+int ledPin = D5;       // LED
+int sensorState = LOW; // stores the reading
+
+void setup() {
+  Serial.begin(115200);         // start serial
+  pinMode(fanPin, OUTPUT);      // fan is output
+  pinMode(sensorPin, INPUT);    // sensor is input
+  pinMode(ledPin, OUTPUT);      // LED is output
+
+  Serial.println("Normal Temperature");  // initial state
+  analogWrite(fanPin, 100);     // fan slow
+  digitalWrite(ledPin, LOW);    // LED OFF
+}
+
+void loop() {
+  sensorState = digitalRead(sensorPin);  // read sensor
+  if (sensorState == HIGH) {             // too hot
+    Serial.println("HIGH Temperature");
+    analogWrite(fanPin, 255);            // full speed
+    digitalWrite(ledPin, HIGH);          // LED ON
+  } else {                               // initial state
+    digitalWrite(ledPin, LOW);           // LED OFF
+    Serial.println("Normal Temperature");
+    analogWrite(fanPin, 100);            // fan slow
+  }
+  delay(1000);                           // check every second
+}`}}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),L='ABCD',KEY='itt569-v1';
+// Correct option is written first in the data; this shuffles it the same way every time.
+const mix=(q)=>{let h=7;for(const c of q[0])h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;const o=[0,1,2,3];for(let i=3;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=(h>>>13)%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o};
+let S={view:'notes',best:{},set:0,t:{},quiz:null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const T=()=>S.t[S.set]??={a:{},done:false,w:{},open:{},m:{}};
+
+const show=v=>{S.view=v;for(const x of['notes','quiz','tests','answers']){$('v-'+x).hidden=x!==v;x===v?$('nv-'+x).setAttribute('aria-current','page'):$('nv-'+x).removeAttribute('aria-current')}save()};
+document.querySelector('nav').onclick=e=>{const v=e.target.dataset.v;if(v){show(v);history.replaceState(null,'','#'+v);scrollTo(0,0)}};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if($('nv-'+h))show(h)});
+
+// Hero simulation: real delays, played at twice the speed
+const lines=[...$('code').children],LED={1:'l3',4:'l4',7:'l5'},wait={2:2500,5:1000,8:2500};let at=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,tm;
+const tick=()=>{at=at>=9?1:at+1;lines.forEach((l,i)=>l.classList.toggle('at',i===at));if(LED[at])$(LED[at]).classList.add('on');if(LED[at-2])$(LED[at-2]).classList.remove('on');clearTimeout(tm);if(run)tm=setTimeout(tick,wait[at]||450)};
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pause':'Play';clearTimeout(tm);if(run)tick()};$('step').onclick=()=>{run=false;$('play').textContent='Play';tick()};
+$('play').textContent=run?'Pause':'Play';tick();
+
+// Notes
+$('jump').innerHTML=QUIZ.map(c=>`<button data-c="c${c.n}">Chp${c.n}</button>`).join('');
+$('jump').onclick=e=>{const c=e.target.dataset.c;if(c)$(c).scrollIntoView()};
+const bs=[...document.querySelectorAll('#notes b')];
+$('cover').onclick=()=>{const on=$('notes').classList.toggle('cover');$('cover').textContent=on?'Show key words':'Hide key words';$('cover').setAttribute('aria-pressed',on);bs.forEach(b=>{b.classList.remove('show');if(on){b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','Hidden key word')}else for(const a of['tabindex','role','aria-label'])b.removeAttribute(a)})};
+const rev=b=>{if($('notes').classList.contains('cover')&&b?.tagName==='B'){b.classList.toggle('show');b.classList.contains('show')?b.removeAttribute('aria-label'):b.setAttribute('aria-label','Hidden key word')}};
+$('notes').addEventListener('click',e=>rev(e.target.closest('b')));$('notes').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.tagName==='B'){e.preventDefault();rev(e.target)}});
+
+// Quiz
+const Q=id=>{const[c,i]=id.split('.');return QUIZ[c].q[i]};
+const picks=()=>{const it=QUIZ.map((c,i)=>[i,`Chp${c.n}`,c.t]).concat([['m','Mixed','20 questions from all chapters']]);$('picks').innerHTML=it.map(([k,a,b])=>`<button data-k="${k}" aria-pressed="${S.quiz?.k==k}">${a}<small>${esc(b)}</small><small>${S.best[k]!=null?'Best: '+S.best[k]+'%':'Not tried yet'}</small></button>`).join('')};
+const begin=k=>{let ids=k==='m'?QUIZ.flatMap((c,i)=>c.q.map((_,j)=>i+'.'+j)).map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,20).map(x=>x[1]):QUIZ[k].q.map((_,j)=>k+'.'+j);S.quiz={k,ids,n:ids.length,i:0,ok:0,miss:[],pick:null};picks();quiz();save()};
+const quiz=()=>{const z=S.quiz;if(!z){$('qbox').innerHTML='<h3>Pick a chapter to start</h3><p>Chp6 is the easiest place to begin.</p>';return}
+if(z.i>=z.ids.length){const p=Math.round(z.ok/z.n*100);$('qbox').innerHTML=`<h3>You got ${z.ok} of ${z.n} right on the first try</h3><p>${p>=80?'Great. Move on to the next chapter.':p>=50?'Good start. Read the notes for the ones below, then try again.':'That is normal for a first try. Read the short notes, then play again.'}</p>${z.miss.length?'<p><strong>Look at these again:</strong></p><ul>'+z.miss.map(m=>`<li>${esc(Q(m)[0])}<br><strong>${esc(Q(m)[1][0])}</strong></li>`).join('')+'</ul>':''}<button class="go" data-again>Play again</button>`;return}
+const id=z.ids[z.i],q=Q(id),o=mix(q),d=z.pick!=null,back=z.i>=z.n;
+$('qbox').innerHTML=`<div class="bar"><i style="width:${z.i/z.ids.length*100}%"></i></div><p>${back?'Try again: one you missed':`Question ${z.i+1} of ${z.n}`} · Score ${z.ok}</p><h3>${esc(q[0])}</h3>${o.map((x,i)=>`<button class="op ${d?(x===0?'r':x===z.pick?'w':''):''}" data-o="${x}" ${d?'disabled':''}><strong>${L[i]}</strong><span>${esc(q[1][x])}</span></button>`).join('')}${d?`<div class="fb ${z.pick===0?'good':'no'}"><strong>${z.pick===0?'Correct':'Not quite'}</strong>${esc(q[2])}</div><button class="go" data-next id="nextq">${z.i+1<z.ids.length?'Next question':'See my score'}</button>`:''}`};
+$('picks').onclick=e=>{const b=e.target.closest('button');if(b){begin(b.dataset.k);$('qbox').scrollIntoView({block:'center'})}};
+$('qbox').onclick=e=>{const z=S.quiz,b=e.target.closest('button');if(!b||!z)return;
+if('again'in b.dataset)return begin(z.k);
+if('next'in b.dataset){z.i++;z.pick=null;if(z.i>=z.ids.length){S.best[z.k]=Math.max(S.best[z.k]||0,Math.round(z.ok/z.n*100));picks()}quiz()}
+else if(z.pick==null){z.pick=+b.dataset.o;const id=z.ids[z.i];if(z.i<z.n){if(z.pick===0)z.ok++;else{z.miss.push(id);z.ids.push(id)}}quiz();$('nextq').focus({preventScroll:true})}save()};
+
+// Practice tests
+const groups=t=>[...t.b.map((q,i)=>({id:'b'+i,name:'Question '+(i+1),...q})),{id:'c0',name:'Arduino code',...t.c}];
+const score=()=>{const t=TESTS[S.set],s=T(),a=s.done?t.a.filter((_,i)=>s.a[i]===0).length:null,cnt=p=>Object.keys(s.m).filter(k=>s.m[k]&&k[0]===p).length,b=cnt('b'),c=cnt('c');
+$('score').innerHTML=`<div class="in"><strong>${(a||0)+b+c} / 50</strong><span>Part A ${a==null?Object.keys(s.a).length+' of 12 answered':a+'/12'}</span><span>Part B ${b}/28</span><span>Part C ${c}/10</span></div>`};
+const sets=()=>$('sets').innerHTML=TESTS.map((t,i)=>`<button data-s="${i}" aria-pressed="${i===S.set}">Set ${i+1}${i===0||i===6?' (Jan 2026)':''}</button>`).join('');
+const partA=()=>{const t=TESTS[S.set],s=T();$('pa').innerHTML=t.a.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q[0])}</p>${mix(q).map((x,j)=>`<button class="op ${s.done?(x===0?'r':x===s.a[i]?'w':''):''}" data-q="${i}" data-o="${x}" aria-pressed="${s.a[i]===x}" ${s.done?'disabled':''}><strong>${L[j]}</strong><span>${esc(q[1][x])}</span></button>`).join('')}${s.done?`<div class="fb ${s.a[i]===0?'good':'no'}"><strong>${s.a[i]===0?'Correct':s.a[i]==null?'Not answered':'Not quite'}</strong>${esc(q[2])}</div>`:''}</div>`).join('')+(s.done?'':'<p><button class="go" id="mark" data-mark>Mark Part A</button></p>')};
+const scheme=(g,s)=>s.open[g.id]?`<div class="sch"><strong>Answer scheme. Tick each point you wrote.</strong>${g.p.map((p,j)=>`<p><strong>${p.l}) ${p.s.length} mark${p.s.length>1?'s':''}</strong></p>`+p.s.map((x,k)=>{const id=`${g.id}-${j}-${k}`;return`<label><input type="checkbox" id="${id}" data-m="${id}" ${s.m[id]?'checked':''}><span>${esc(x)}</span></label>`}).join('')).join('')}${g.code?`<p><strong>${g.id==='c0'?'Full code':'Example design'}</strong></p><pre tabindex="0">${esc(g.code)}</pre>`:''}</div>`:'';
+const paper=()=>{const t=TESTS[S.set],s=T();$('paper').innerHTML=`<h2 class="part">Part A: multiple choice (12 marks)</h2><div id="pa"></div>`+groups(t).map(g=>`${g.id==='b0'?'<h2 class="part">Part B: written questions (28 marks)</h2>':g.id==='c0'?'<h2 class="part">Part C: Arduino code (10 marks)</h2>':''}<div class="q"><h3>${g.name} (${g.p.reduce((n,p)=>n+p.s.length,0)} marks)</h3>${g.i?`<div>${esc(g.i)}</div>`:''}${g.p.map((p,j)=>`<label for="w-${g.id}-${j}" style="display:block;margin-top:16px"><strong>${p.l})</strong> ${esc(p.q)} <strong>(${p.s.length})</strong></label><textarea id="w-${g.id}-${j}" data-w="${g.id}-${j}" spellcheck="false" class="${g.id==='c0'?'mono':''}" placeholder="Write your answer here"></textarea>`).join('')}<button data-open="${g.id}" aria-expanded="${!!s.open[g.id]}">${s.open[g.id]?'Hide':'Show'} answer scheme</button><div id="s-${g.id}">${scheme(g,s)}</div></div>`).join('')+`<p><button id="reset" data-reset>Clear this set</button></p>`;
+partA();document.querySelectorAll('[data-w]').forEach(e=>e.value=s.w[e.dataset.w]||'');score()};
+$('sets').onclick=e=>{const b=e.target.closest('button');if(b){S.set=+b.dataset.s;sets();paper();save()}};
+$('paper').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=T(),d=b.dataset;
+if(d.q){s.a[d.q]=+d.o;for(const x of b.parentNode.querySelectorAll('.op'))x.setAttribute('aria-pressed',x===b)}
+else if('mark'in d){const n=12-Object.keys(s.a).length;if(n&&!d.sure){d.sure=1;b.textContent=`${n} not answered. Mark anyway?`;return}s.done=true;partA();$('pa').scrollIntoView()}
+else if(d.open){s.open[d.open]=!s.open[d.open];const g=groups(TESTS[S.set]).find(x=>x.id===d.open);$('s-'+d.open).innerHTML=scheme(g,s);b.textContent=(s.open[d.open]?'Hide':'Show')+' answer scheme';b.setAttribute('aria-expanded',s.open[d.open])}
+else if('reset'in d){if(!d.sure){d.sure=1;b.textContent='Delete all answers in this set?';return}delete S.t[S.set];paper();$('sets').scrollIntoView({block:'center'})}
+score();save()};
+$('paper').addEventListener('input',e=>{const d=e.target.dataset,s=T();if(d.w)s.w[d.w]=e.target.value;if(d.m){s.m[d.m]=e.target.checked;score()}save()});
+
+// Answers: built from the same data as the tests. In Set 7 (index 6) these repeat Set 1, so they are shown once.
+const REP={a:[2,3,4,5],b:[0,3]};let filt='real',hid=false;
+const answers=()=>{const use=filt==='real'?[0,6]:[0,6,1,2,3,4,5],tag=(k,s,i)=>s===0&&REP[k]?.includes(i)?'<span class="tag both">Both papers</span>':`<span class="tag">${s===0?'Paper 1':s===6?'Paper 2':'Practice set '+(s+1)}</span>`;
+const rows=(k,n)=>{const r=[];for(let i=0;i<n;i++)for(const s of use)if(!(s===6&&REP[k]?.includes(i)))r.push([s,i]);return r};
+const A=rows('a',12).sort((x,y)=>use.indexOf(x[0])-use.indexOf(y[0])||x[1]-y[1]),op=hid?'':'open';
+const box=(g,t,name)=>`<details ${op}><summary>${name} ${t}${g.i?`<div class="sit">${esc(g.i)}</div>`:''}${g.p.map(p=>`<div class="sit"><strong>${p.l})</strong> ${esc(p.q)} <strong>(${p.s.length})</strong></div>`).join('')}</summary><div class="ans">${g.p.map(p=>`<p class="key">${p.l})</p><ol>${p.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`).join('')}${g.code?`<pre tabindex="0">${esc(g.code)}</pre>`:''}</div></details>`;
+$('all').innerHTML=`<h2 class="part">Part A: multiple choice</h2>${A.map(([s,i])=>{const q=TESTS[s].a[i];return`<details ${op}><summary>${esc(q[0])} ${tag('a',s,i)}</summary><div class="ans"><p class="key">${esc(q[1][0])}</p><p>${esc(q[2])}</p></div></details>`}).join('')}<h2 class="part">Part B: written questions</h2>${rows('b',4).map(([s,i])=>box(TESTS[s].b[i],tag('b',s,i),'Question '+(i+1))).join('')}<h2 class="part">Part C: Arduino code</h2>${use.map(s=>box(TESTS[s].c,tag('c',s,0),'Coding')).join('')}`;
+$('an-real').setAttribute('aria-pressed',filt==='real');$('an-all').setAttribute('aria-pressed',filt==='all');$('an-hide').textContent=hid?'Show all answers':'Hide all answers'};
+$('v-answers').querySelector('.tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f)filt=b.dataset.f;else hid=!hid;answers()};
+answers();
+
+const start=d=>{let o=d;if(!o?.t)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o?.t)S={...S,...o};if(!TESTS[S.set])S.set=0;const h=location.hash.slice(1);show($('nv-'+h)?h:S.view);picks();quiz();sets();paper()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
